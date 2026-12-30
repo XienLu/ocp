@@ -1,0 +1,40 @@
+# =====================================================================
+# Dnsmasq 核心設定 (適用於靜態 IP 環境)
+# =====================================================================
+# ---------------------------------------------------------------------
+# host-record --> 同時處理「正解」與「反解」
+# ---------------------------------------------------------------------
+host-record=bastion.ktgh.com.tw,10.0.2.38
+host-record=master1.ktgh.com.tw,10.0.2.39
+host-record=master2.ktgh.com.tw,10.0.2.40
+host-record=master3.ktgh.com.tw,10.0.2.41
+#host-record=worker4.ktgh.com.tw,10.0.2.42
+host-record=bootstrap.ktgh.com.tw,10.0.2.42
+
+
+# OCP DNS 與 api uri 需要正反解 (全指向擔任 Load Balancer 的 Bastion IP)
+host-record=api.ktgh.com.tw,10.0.2.38
+host-record=api-int.ktgh.com.tw,10.0.2.38
+host-record=apps.ktgh.com.tw,10.0.2.38
+host-record=*.apps.ktgh.com.tw,10.0.2.38
+
+# ---------------------------------------------------------------------
+# address --> 處理「正解」與「萬用字元 (Wildcard)」
+# ---------------------------------------------------------------------
+address=/bastion/10.0.2.38
+address=/master1/10.0.2.39
+address=/master2/10.0.2.40
+address=/master3/10.0.2.41
+address=/bootstrap/10.0.2.42
+#address=/worker4/10.0.2.42
+
+# OCP 內部路由與 API 正解
+address=/apps.ktgh.com.tw/10.0.2.38
+address=/*.apps.ktgh.com.tw/10.0.2.38
+address=/api.ktgh.com.tw/10.0.2.38
+address=/api-int.ktgh.com.tw/10.0.2.38
+
+# ---------------------------------------------------------------------
+# 上游 DNS 轉發設定
+# ---------------------------------------------------------------------
+# 當查詢非 {cluster-domain} 的外部網址時，轉發給外部 DNS（可依內網環境改成公司內部的 DNS 伺服器）

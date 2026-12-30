@@ -1,0 +1,8 @@
+arrays:
+  - endpoint: "https://10.0.2.34/api/rest"
+    globalID: "PSObddcc2d296e"
+    username: admin
+    password: "Ginnet$%123"
+    skipCertificateValidation: true
+    isDefault: true
+    blockProtocol: "iSCSI"

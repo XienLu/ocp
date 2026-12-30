@@ -1,0 +1,101 @@
+apiVersion: v1alpha1
+kind: AgentConfig
+metadata:
+  name: ktgh
+rendezvousIP: 10.0.2.39
+additionalNTPSources: 
+- 10.0.0.10
+hosts:
+  - hostname: master1
+    role: master
+    interfaces:
+      - name: ens2f3
+        macAddress: 3C:FD:FE:7D:AC:C3
+    networkConfig:
+      interfaces:
+        - name: ens2f3
+          type: ethernet
+          state: up
+          mac-address: 3C:FD:FE:7D:AC:C3
+          ipv4:
+            enabled: true
+            address:
+              - ip: 10.0.2.39
+                prefix-length: 23
+            dhcp: false
+          ipv6:
+            enabled: false
+      dns-resolver:
+        config:
+          server:
+            - 10.0.2.38
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: 10.0.3.254
+            next-hop-interface: ens2f3
+            table-id: 254
+    rootDeviceHints:
+      deviceName: /dev/sdc
+  - hostname: master2
+    role: master
+    interfaces:
+      - name: ens2f3
+        macAddress: 3C:FD:FE:7D:AC:B3
+    networkConfig:
+      interfaces:
+        - name: ens2f3
+          type: ethernet
+          state: up
+          mac-address: 3C:FD:FE:7D:AC:B3
+          ipv4:
+            enabled: true
+            address:
+              - ip: 10.0.2.40
+                prefix-length: 23
+            dhcp: false
+          ipv6:
+            enabled: false
+      dns-resolver:
+        config:
+          server:
+            - 10.0.2.38
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: 10.0.3.254
+            next-hop-interface: ens2f3
+            table-id: 254
+    rootDeviceHints:
+      deviceName: /dev/sdc
+  - hostname: master3
+    role: master
+    interfaces:
+      - name: ens2f3
+        macAddress: 3C:FD:FE:7D:B6:D3
+    networkConfig:
+      interfaces:
+        - name: ens2f3
+          type: ethernet
+          state: up
+          mac-address: 3C:FD:FE:7D:B6:D3
+          ipv4:
+            enabled: true
+            address:
+              - ip: 10.0.2.41
+                prefix-length: 23
+            dhcp: false
+          ipv6:
+            enabled: false
+      dns-resolver:
+        config:
+          server:
+            - 10.0.2.38
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: 10.0.3.254
+            next-hop-interface: ens2f3
+            table-id: 254
+    rootDeviceHints:
+      deviceName: /dev/sdc

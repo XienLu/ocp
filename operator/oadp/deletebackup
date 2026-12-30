@@ -1,0 +1,7 @@
+apiVersion: velero.io/v1
+kind: DeleteBackupRequest
+metadata:
+  name: delete
+  namespace: openshift-adp
+spec:
+  backupName: test-backup-01

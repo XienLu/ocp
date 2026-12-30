@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  config: YXJyYXlzOgogIC0gZW5kcG9pbnQ6ICJodHRwczovLzEwLjAuMi4zNC9hcGkvcmVzdCIKICAgIGdsb2JhbElEOiAiUFNPYmRkY2MyZDI5NmUiCiAgICB1c2VybmFtZTogYWRtaW4KICAgIHBhc3N3b3JkOiAiR2lubmV0JCUxMjMiCiAgICBza2lwQ2VydGlmaWNhdGVWYWxpZGF0aW9uOiB0cnVlCiAgICBpc0RlZmF1bHQ6IHRydWUKICAgIGJsb2NrUHJvdG9jb2w6ICJpU0NTSSIK
+kind: Secret
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"config":"YXJyYXlzOgogIC0gZW5kcG9pbnQ6ICJodHRwczovLzEwLjAuMi4zNC9hcGkvcmVzdCIKICAgIGdsb2JhbElEOiAiUFNPYmRkY2MyZDI5NmUiCiAgICB1c2VybmFtZTogYWRtaW4KICAgIHBhc3N3b3JkOiAiR2lubmV0JCUxMjMiCiAgICBza2lwQ2VydGlmaWNhdGVWYWxpZGF0aW9uOiB0cnVlCiAgICBpc0RlZmF1bHQ6IHRydWUKICAgIGJsb2NrUHJvdG9jb2w6ICJpU0NTSSIK"},"kind":"Secret","metadata":{"annotations":{},"name":"powerstore-config","namespace":"powerstore"}}
+  creationTimestamp: "2026-12-04T07:11:54Z"
+  name: powerstore-config
+  namespace: powerstore
+  resourceVersion: "602504"
+  uid: dcc70a5a-0dee-4ca7-a355-dc32f446ebf0
+type: Opaque

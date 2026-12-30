@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: csm-image-allowlist
+  namespace: dell-csm-operator      # ← 改成 operator 實際安裝的 namespace
+data:
+  allowlist.yaml: |-
+    allowedRegistries:
+      - "quay.io"
+      - "quay.io/jetstack"
+      - "quay.io/nginx"
+      - "quay.io/dell"
+      - "quay.io/dell/storage"
+      - "quay.io/csiaddons"
+      - "registry.k8s.io/sig-storage"
+      - "ghcr.io/open-telemetry"
+      - "docker.io/rediscommander"
+      - "docker.io/redis"
+      - "docker.io/openpolicyagent"
+      - "gcr.io/k8s-staging-sig-storage"
+      - #"your.registry.example/dell-emc"

@@ -1,0 +1,32 @@
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata:
+  name: oadp-backup
+  namespace: openshift-adp
+spec:
+  configuration:
+    nodeAgent:
+      enable: true
+      uploaderType: kopia
+    velero:
+      defaultPlugins:
+        - aws
+        - openshift
+        - csi
+      defaultSnapshotMoveData: true
+  backupLocations:
+    - velero:
+        config:
+          profile: "default"
+          region: minio #區域
+          s3Url: http://minio.minio.svc.cluster.local:9000 #用oc get svc -n minio 確認
+          s3ForcePathStyle: "true"
+          insecureSkipTLSVerify: "true"                    #跳過憑證
+        provider: aws
+        default: true
+        credential: #  確認在project openshift-adp 名稱:cloud-credentials SecretKey:cloud
+          key: cloud  
+          name:  cloud-credentials
+        objectStorage:
+          bucket: oadp
+          prefix: oadp

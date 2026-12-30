@@ -1,0 +1,28 @@
+registry.redhat.io 
+access.redhat.com
+registry.access.redhat.com (provides pod, registry, router, s2i, jboss and etc images)
+registry.connect.redhat.com (provides third-party images)
+quay.io
+cdn.quay.io
+cdn01.quay.io
+cdn02.quay.io
+cdn03.quay.io
+cdn04.quay.io
+cdn05.quay.io
+cdn06.quay.io
+icr.io (only required for IBM Cloud Paks)
+cp.icr.io (only required for IBM Cloud Paks)
+mirror.openshift.com
+quayio-production-s3.s3.amazonaws.com
+rhcos.mirror.openshift.com
+storage.googleapis.com/openshift-release
+api.openshift.com
+console.redhat.com
+sso.redhat.com
+cert-api.access.redhat.com (Required for Telemetry)
+api.access.redhat.com  (Required for Telemetry)
+infogw.api.openshift.com (Required for Telemetry)
+docker.io
+docker.com
+github.com
+gitlab.com

@@ -1,0 +1,59 @@
+apiVersion: v1
+baseDomain: com.tw
+compute:
+- hyperthreading: Enabled
+  name: worker
+  replicas: 0
+  architecture: amd64
+controlPlane:
+  hyperthreading: Enabled
+  name: master
+  replicas: 3
+  architecture: amd64
+metadata:
+  name: ktgh
+networking:
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+  machineNetwork:
+  - cidr: 10.0.2.0/23
+platform:
+  none: {}
+fips: false
+pullSecret: '{"auths":{"bastion.ktgh.com.tw:8443":{"auth":"aW5pdDoxcWF6QFdTWDNlZGM="}}}'
+sshKey: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIASuygaoiYgioiLEOU6HRmkWn7ewYqMIkw7UUkIJpITg root@bastion.ktgh.com.tw'
+additionalTrustBundle: |
+  -----BEGIN CERTIFICATE-----
+  MIID3zCCAsegAwIBAgIUOS7KQ/7HNnisluq0Cx3GYWMiFA4wDQYJKoZIhvcNAQEL
+  BQAwbTELMAkGA1UEBhMCVVMxCzAJBgNVBAgMAlZBMREwDwYDVQQHDAhOZXcgWW9y
+  azENMAsGA1UECgwEUXVheTERMA8GA1UECwwIRGl2aXNpb24xHDAaBgNVBAMME2Jh
+  c3Rpb24ua3RnaC5jb20udHcwHhcNMjYxMTMwMTAxNDA5WhcNMjkwOTE5MTAxNDA5
+  WjBtMQswCQYDVQQGEwJVUzELMAkGA1UECAwCVkExETAPBgNVBAcMCE5ldyBZb3Jr
+  MQ0wCwYDVQQKDARRdWF5MREwDwYDVQQLDAhEaXZpc2lvbjEcMBoGA1UEAwwTYmFz
+  dGlvbi5rdGdoLmNvbS50dzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+  AKijyYDki41fNdttlO0Mt9Sqfl6rvlOaarkitKbnlMJUyAWcnYXwfIS5mKJTexH8
+  ifgxgDnmKD09mDpLsJWpVUuSkg7YEz+tQs6aXUtrrPg9ozOZfNOOFTQ2QNlcTKXK
+  bid7OcTxMCsZr+wF8NLlrMYyotvxpNdrgznWrP3+ZyIbTij4u2mksu+uuAwumczU
+  DdzaB7xPcdo34EOHrACH9BMKNfDcszKAN+bR0VtpizE5TBvs347ODKW5XPjhNe4M
+  iWdS32SvKzB53TPMMr6UFHXuoXeFp0BBkK5rrPvBzcd5ttJ5rtmp1rTo9D1qrEmC
+  c+n/7dCU79w0T61sEkQRcssCAwEAAaN3MHUwCwYDVR0PBAQDAgLkMBMGA1UdJQQM
+  MAoGCCsGAQUFBwMBMB4GA1UdEQQXMBWCE2Jhc3Rpb24ua3RnaC5jb20udHcwEgYD
+  VR0TAQH/BAgwBgEB/wIBATAdBgNVHQ4EFgQUI40G9XqtOFQAVrcqSFVXVZK66KUw
+  DQYJKoZIhvcNAQELBQADggEBAIQ51Sdt8ZKrpRvkFno8tanqaRvvw78A4CjlUhYu
+  agGxC0Ehzj/0XxII/9YZGTl57nA73aFvfGt6b5yFDKGcyfyhzgNPkzEzj7ROTBn9
+  QvGPx4wtpkt50pTbdAFeoP9973lROPnWyzW6AGrfmaSoZh8M6gqCk6I4cl19GWJP
+  2zb889/H6mhx/dyRvy+PQTkWdM8XQlhjpCneQgiiMhY75T8IOrIZfW//c4ffb0Jf
+  p70fZeLB+igP1z6P0qTLIVzjxmHuHwei8zjYameA7XYHOt1TppTwcO3OmQzlzzUG
+  OaEipeIYU2AdyjwjsuVw2Z7qTH7ylPCvfyYfM4gNPxfqUYM=
+  -----END CERTIFICATE-----
+imageDigestSources:
+- mirrors:
+  - bastion.ktgh.com.tw:8443/ocp422/openshift/release
+  source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+- mirrors:
+  - bastion.ktgh.com.tw:8443/ocp422/openshift/release-images
+  source: quay.io/openshift-release-dev/ocp-release

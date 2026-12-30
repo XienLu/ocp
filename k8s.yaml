@@ -1,0 +1,63 @@
+#
+# Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#      http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: csm-images
+  namespace: dell-csm-operator
+data:
+  versions.yaml: |-
+    - version: v1.18.3
+      images:
+        powerstore: quay.io/dell-csm/csi-powerstore:v2.18.2
+        powerflex: quay.io/dell-csm/csi-vxflexos:v2.18.1
+        isilon: quay.io/dell-csm/csi-isilon:v2.18.2
+        powermax: quay.io/dell-csm/csi-powermax:v2.18.3
+        cosi: quay.io/dell-csm/cosi:v1.2.1
+        karavi-authorization-proxy: quay.io/dell-csm/csm-authorization-sidecar:v2.6.2
+        podmon: quay.io/dell-csm/podmon:v1.17.1
+        otel-collector: quay.io/dell-csm/opentelemetry-collector:0.160.0
+        nginx-proxy: quay.io/nginx/nginx-unprivileged:1.30.4
+        sdc: quay.io/dell-csm/sdc:5.1.0.2-5
+        sdc-monitor: quay.io/dell-csm/sdc:5.1.0.2-5
+        provisioner: quay.io/dell-csm/csi-provisioner:v6.3.0
+        attacher: quay.io/dell-csm/csi-attacher:v4.13.0
+        registrar: quay.io/dell-csm/csi-node-driver-registrar:v2.18.0
+        resizer: quay.io/dell-csm/csi-resizer:v2.2.1
+        snapshotter: quay.io/dell-csm/csi-snapshotter:v8.6.0
+        csi-metadata-retriever: quay.io/dell-csm/csi-metadata-retriever:v1.15.1
+        external-health-monitor: quay.io/dell-csm/csi-external-health-monitor-controller:v0.18.0
+        metrics-powermax: quay.io/dell-csm/csm-metrics-powermax:v1.11.1
+        metrics-powerstore: quay.io/dell-csm/csm-metrics-powerstore:v1.16.1
+        metrics-powerflex: quay.io/dell-csm/csm-metrics-powerflex:v1.16.1
+        metrics-powerscale: quay.io/dell-csm/csm-metrics-powerscale:v1.13.1
+        dell-csi-replicator: quay.io/dell-csm/dell-csi-replicator:v1.16.1
+        dell-replication-controller-manager: quay.io/dell-csm/dell-replication-controller:v1.16.1
+        csipowermax-reverseproxy: quay.io/dell-csm/csipowermax-reverseproxy:v2.17.2
+        objectstorage-provisioner-sidecar: quay.io/dell-csm/objectstorage-sidecar:release-0.2
+        cert-manager-cainjector: quay.io/dell-csm/cert-manager-cainjector:v1.21.1
+        cert-manager-controller: quay.io/dell-csm/cert-manager-controller:v1.21.1
+        cert-manager-webhook: quay.io/dell-csm/cert-manager-webhook:v1.21.1
+        proxy-service: quay.io/dell-csm/csm-authorization-proxy:v2.6.2
+        tenant-service: quay.io/dell-csm/csm-authorization-tenant:v2.6.2
+        role-service: quay.io/dell-csm/csm-authorization-role:v2.6.2
+        storage-service: quay.io/dell-csm/csm-authorization-storage:v2.6.2
+        opa: quay.io/dell-csm/opa:0.70.0
+        opa-kube-mgmt: quay.io/dell-csm/kube-mgmt:11.0.14
+        authorization-controller: quay.io/dell-csm/csm-authorization-controller:v2.6.2
+        redis: quay.io/dell-csm/redis:8.10.1-alpine
+        unity: quay.io/dell-csm/csi-unity:v2.18.1
+        csi-addons: quay.io/dell-csm/k8s-sidecar:v0.15.0
+
+
